@@ -1,0 +1,6 @@
+{
+  // Solo se usa si publicás con "npx wrangler deploy" (Cloudflare Workers con archivos estáticos)
+  "name": "atlantica-piscinas",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

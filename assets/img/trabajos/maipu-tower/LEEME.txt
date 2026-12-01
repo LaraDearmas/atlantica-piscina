@@ -1,0 +1,1 @@
+Copiá acá las fotos (.jpg .jpeg .png .webp .avif). Después ejecutá: node build.mjs

@@ -1,0 +1,5 @@
+{
+  "_ayuda": "Cargá SOLO opiniones reales y con permiso del cliente (por ejemplo, de la ficha de Google). Mientras la lista esté vacía, la sección y su enlace en el menú no se muestran.",
+  "_ejemplo": { "texto": "Texto textual de la opinión", "nombre": "Nombre A." },
+  "testimonios": []
+}

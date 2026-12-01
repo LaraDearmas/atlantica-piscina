@@ -1,0 +1,10 @@
+{
+  "_ayuda": "Opcional. Cada foto de assets/img/productos/<categoria>/ ya aparece como producto (el nombre sale del archivo). En 'productos' podés mejorar los datos usando la clave 'categoria/archivo.jpg'.",
+  "_ejemplo": { "dolphin/dolphin-e10.jpg": { "nombre": "Robot Dolphin E10", "descripcion": "Texto corto del producto.", "destacado": true, "orden": 1 } },
+  "categorias": [
+    { "carpeta": "dolphin", "nombre": "Robots Dolphin", "resumen": "Robots limpiafondos Dolphin para tu pileta.", "titulo": "Robots Dolphin limpiafondos | Envíos a todo el país", "descripcion": "Robots limpiafondos Dolphin para piscinas. Consultá modelos y disponibilidad. Atlantica Piscinas, Villa Carlos Paz, con envíos a todo el país." },
+    { "carpeta": "quimicos", "nombre": "Químicos", "resumen": "Productos para el cuidado y el tratamiento del agua.", "titulo": "Químicos para piletas con envío a todo el país", "descripcion": "Productos químicos para el tratamiento del agua de tu pileta. Local en Villa Carlos Paz, envío a domicilio y a todo el país." },
+    { "carpeta": "vulcano", "nombre": "Vulcano", "resumen": "Productos Vulcano para el equipamiento de tu piscina.", "titulo": "Productos Vulcano para piscinas con envío nacional", "descripcion": "Equipamiento Vulcano para piscinas. Consultanos disponibilidad. Atlantica Piscinas, Villa Carlos Paz, con envíos a todo el país." }
+  ],
+  "productos": {}
+}

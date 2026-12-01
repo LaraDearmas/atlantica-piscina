@@ -1,0 +1,10 @@
+{
+  "_ayuda": "Una entrada por carpeta de assets/img/trabajos. 'provincia' usa el id del mapa (cordoba, santa-fe, buenos-aires, formosa...) o queda vacía. El orden de esta lista es el orden en la web.",
+  "trabajos": [
+    { "carpeta": "gama", "titulo": "Gama", "provincia": "", "localidad": "", "descripcion": "" },
+    { "carpeta": "complejo-ciudad-gama", "titulo": "Complejo Ciudad Gama", "provincia": "", "localidad": "", "descripcion": "" },
+    { "carpeta": "maipu-tower", "titulo": "Maipú Tower", "provincia": "", "localidad": "", "descripcion": "" },
+    { "carpeta": "villa-general-belgrano-1", "titulo": "Villa General Belgrano · Obra 1", "provincia": "cordoba", "localidad": "Villa General Belgrano", "descripcion": "" },
+    { "carpeta": "villa-general-belgrano-2", "titulo": "Villa General Belgrano · Obra 2", "provincia": "cordoba", "localidad": "Villa General Belgrano", "descripcion": "" }
+  ]
+}

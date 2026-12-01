@@ -1,0 +1,16 @@
+{
+  "dominio": "",
+  "whatsapp": "",
+  "telefono": "0351 15-545-4883",
+  "telefonoInternacional": "+5493515454883",
+  "redes": { "facebook": "", "instagram": "", "youtube": "" },
+  "direccion": {
+    "calle": "Cárcano esquina Ayacucho Oeste",
+    "ciudad": "Villa Carlos Paz",
+    "provincia": "Córdoba",
+    "codigoPostal": "X5152"
+  },
+  "googleMaps": "https://www.google.com/maps?cid=9085873856497708236",
+  "mapaEmbebido": "Atlantica Piscinas, Cárcano y Ayacucho Oeste, X5152 Villa Carlos Paz, Córdoba",
+  "googleSiteVerification": ""
+}

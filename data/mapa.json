@@ -1,0 +1,9 @@
+{
+  "_ayuda": "Provincias con trabajos de liner. Para sumar una, agregá una línea. 'detalle' es opcional (ej: localidades).",
+  "provincias": [
+    { "id": "cordoba", "detalle": "" },
+    { "id": "buenos-aires", "detalle": "" },
+    { "id": "santa-fe", "detalle": "" },
+    { "id": "formosa", "detalle": "" }
+  ]
+}
