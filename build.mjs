@@ -43,8 +43,9 @@ function cargarDatos() {
   sitio.dominio = (sitio.dominio || '').replace(/\/+$/, '');
   sitio.whatsapp = (sitio.whatsapp || '').replace(/\D/g, '');
   const mapaGeo = leer('src/argentina.json');
-  const ids = new Set(mapaGeo.provincias.map((p) => p.id));
-  const mapa = leer('data/mapa.json').provincias.filter((p) => ids.has(p.id) || (avisos.push(`mapa.json: no existe la provincia "${p.id}".`), false));
+  mapaGeo.zonas = [...mapaGeo.provincias, leer('src/uruguay.json')];
+  const ids = new Set(mapaGeo.zonas.map((p) => p.id));
+  const mapa = leer('data/mapa.json').provincias.filter((p) => ids.has(p.id) || (avisos.push(`mapa.json: no existe la zona "${p.id}".`), false));
 
   const cfgP = leer('data/productos.json');
   const dirsP = carpetas('assets/img/productos');
@@ -71,13 +72,14 @@ function cargarDatos() {
   const nombresT = [...new Set([...cfgT.map((t) => t.carpeta), ...carpetas('assets/img/trabajos')])];
   const trabajos = nombresT.map((carpeta) => {
     const t = cfgT.find((x) => x.carpeta === carpeta) || { carpeta };
-    const prov = mapaGeo.provincias.find((p) => p.id === t.provincia);
-    if (t.provincia && !prov) avisos.push(`trabajos.json: provincia desconocida "${t.provincia}" en ${carpeta}.`);
+    const prov = mapaGeo.zonas.find((p) => p.id === t.provincia);
+    if (t.provincia && !prov) avisos.push(`trabajos.json: zona desconocida "${t.provincia}" en ${carpeta}.`);
     return { localidad: '', descripcion: '', ...t, titulo: t.titulo || titulo(carpeta), slug: slug(carpeta), provinciaNombre: prov?.nombre || '', fotos: fotos(`assets/img/trabajos/${carpeta}`) };
   });
 
   const sitioFotos = fotos('assets/img/sitio');
-  const imagen = (base) => sitioFotos.find((f) => f.archivo.replace(/\.[^.]+$/, '') === base)?.url || '';
+  const imagen = (base) => sitioFotos.find((f) => f.archivo === base + '.jpg')?.url
+    || sitioFotos.find((f) => f.archivo.replace(/\.[^.]+$/, '') === base)?.url || '';
   const testimonios = leer('data/testimonios.json').testimonios.filter((t) => t.texto && t.nombre);
   return { sitio, mapaGeo, mapa, categorias, trabajos, testimonios, imagen };
 }
