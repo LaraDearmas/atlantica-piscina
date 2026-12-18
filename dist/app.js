@@ -30,6 +30,7 @@ if (datosMapa) {
       p.obras.forEach((o) => { const li = document.createElement('li'); li.append(crear('a', `Ver fotos: ${o.titulo}`, { href: o.url })); ul.append(li); });
       panel.append(ul);
     }
+    if (id === 'uruguay') return;
     const externo = p.wa.startsWith('https') ? { target: '_blank', rel: 'noopener' } : {};
     panel.append(crear('a', `Consultar desde ${p.nombre}`, { class: 'btn btn-amarillo', href: p.wa, ...externo }));
   };
