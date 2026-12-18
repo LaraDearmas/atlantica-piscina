@@ -101,8 +101,11 @@ p{margin:0 0 1rem}img{max-width:100%;display:block}a{color:var(--azul)}ul,ol{lis
 .mapa-panel{background:#fff;border-radius:var(--radio);box-shadow:var(--sombra);border-top:5px solid var(--amarillo);padding:26px}
 .mapa-panel ul{margin-bottom:16px}.mapa-panel li{padding:5px 0;border-bottom:1px solid var(--linea)}
 
-.opinion{margin:0;padding:24px}.opinion blockquote{margin:0 0 10px}.opinion blockquote::before{content:"“";display:block;font:800 3rem/.7 Montserrat,sans-serif;color:var(--azul)}
-.opinion figcaption{font-weight:700;color:var(--azul)}
+@media (min-width:961px){
+ #testimonios .grilla:has(>.opinion:nth-child(2):last-child){grid-template-columns:3fr 2fr}
+}
+.opinion{margin:0;padding:24px;display:flex;flex-direction:column}.opinion blockquote{margin:0 0 16px;white-space:pre-line}.opinion blockquote::before{content:"“";display:block;font:800 3rem/.7 Montserrat,sans-serif;color:var(--azul)}
+.opinion figcaption{margin-top:auto;font-weight:700;color:var(--azul)}
 
 .categoria{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;padding:14px}
 .categoria-img{aspect-ratio:1;border-radius:12px;overflow:hidden}.categoria-img img{width:100%;height:100%;object-fit:contain}

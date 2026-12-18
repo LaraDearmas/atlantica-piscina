@@ -1,5 +1,17 @@
 {
   "_ayuda": "Cargá SOLO opiniones reales y con permiso del cliente (por ejemplo, de la ficha de Google). Mientras la lista esté vacía, la sección y su enlace en el menú no se muestran.",
-  "_ejemplo": { "texto": "Texto textual de la opinión", "nombre": "Nombre A." },
-  "testimonios": []
+  "_ejemplo": {
+    "texto": "Texto textual de la opinión",
+    "nombre": "Nombre A."
+  },
+  "testimonios": [
+    {
+      "texto": "Quiero destacar y agradecer el excelente trabajo realizado por Atlántica Piscinas.\nEs maravilloso encontrar profesionales que trabajan con tanta dedicación, compromiso y calidad. El resultado habla por sí solo: una piscina impecable, con una terminación excelente y una estética que supera las expectativas.\nSe nota el cuidado en cada detalle, la calidad del trabajo y, sobre todo, el profesionalismo con el que llevan adelante cada proyecto.\n¡Felicitaciones por el trabajo realizado! Sin dudas, un resultado del que sentirse orgullosos. ¡Totalmente recomendables!",
+      "nombre": "Sonia Gigena — Gama"
+    },
+    {
+      "texto": "Lucas siempre fue súper resolutivo y comprometido con su trabajo… vino a hacerle un Service a mi caldera y realizó el trabajo a la perfección. Luego le realice reiteradas consultas y siempre se mostró comprometido… sin lugar a dudas lo recomendaría",
+      "nombre": "Ye Cristal"
+    }
+  ]
 }
