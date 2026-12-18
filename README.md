@@ -30,7 +30,7 @@ No edites `dist/`: se borra y se vuelve a generar en cada compilación.
 ## Fotos
 
     assets/img/productos/dolphin|quimicos|vulcano/
-    assets/img/trabajos/gama|complejo-ciudad-gama|maipu-tower|villa-general-belgrano-1|villa-general-belgrano-2/
+    assets/img/trabajos/complejo-ciudad-gama|maipu-tower|mansa-tower|villa-general-belgrano-1|villa-general-belgrano-2/
 
 - Formatos: JPG, PNG, WebP, AVIF o GIF. Las fotos HEIC del iPhone hay que convertirlas.
 - Peso ideal: menos de 400 KB; lado mayor de 1600 px (productos: 1000 px). El generador no las comprime, pero avisa si pesan de más.
@@ -54,7 +54,7 @@ Los productos con `destacado: true` (hasta 8) aparecen en el inicio. Las descrip
 ## Textos y datos
 
 - **Obras:** `data/trabajos.json` (título, provincia, localidad, descripción y orden).
-- **Mapa:** `data/mapa.json`. Para sumar una provincia: `{ "id": "mendoza", "detalle": "" }`. Los ids son el nombre en minúsculas, sin tildes y con guiones (ver `src/argentina.json`).
+- **Mapa:** `data/mapa.json`. Para sumar una provincia: `{ "id": "mendoza", "detalle": "" }`. Los ids son el nombre en minúsculas, sin tildes y con guiones (ver `src/argentina.json` y `src/uruguay.json`).
 - **Testimonios:** `data/testimonios.json`. La sección aparece cuando hay al menos uno. Cargá solo opiniones reales.
 - **Horarios:** constante `HORARIOS` en `src/paginas.mjs`. Además hay que cambiar el texto visible (tabla y preguntas frecuentes) y, para los datos de Google, `openingHoursSpecification`, que asume el mismo horario de lunes a viernes. El cartel "Abierto ahora" no contempla feriados.
 - **Teléfono y dirección:** `data/sitio.json`.

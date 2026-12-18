@@ -28,7 +28,7 @@ export function crearPaginas(d) {
   const { sitio: S, mapaGeo, mapa, categorias, trabajos, testimonios, imagen, version } = d;
   const dir = S.direccion;
   const direccion = `${dir.calle}, ${dir.codigoPostal} ${dir.ciudad}, ${dir.provincia}`;
-  const nombresProv = mapa.map((m) => mapaGeo.provincias.find((p) => p.id === m.id).nombre);
+  const nombresZonas = mapa.map((m) => mapaGeo.zonas.find((p) => p.id === m.id).nombre);
   const lista = (a) => a.length > 1 ? a.slice(0, -1).join(', ') + ' y ' + a.at(-1) : a.join('');
 
   const wa = (msg) => S.whatsapp ? `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}` : '/#contacto';
@@ -128,25 +128,25 @@ ${body}
 
   const seccionMapa = () => {
     const activos = new Map(mapa.map((m) => [m.id, m]));
-    const info = Object.fromEntries(mapaGeo.provincias.map((p) => {
+    const info = Object.fromEntries(mapaGeo.zonas.map((p) => {
       const obras = trabajos.filter((t) => t.provincia === p.id).map((t) => ({ titulo: t.titulo, url: `/trabajos/#${t.slug}` }));
       return [p.id, { nombre: p.nombre, activo: activos.has(p.id), detalle: activos.get(p.id)?.detalle || '', obras, wa: wa(`Hola Atlantica Piscinas, quiero consultar por una pileta de liner en ${p.nombre}.`) }];
     }));
     return `<section id="mapa" class="seccion seccion-suave">
   <div class="contenedor">
-    ${titulo('Dónde hicimos trabajos de liner', 'Tocá una provincia del mapa para ver más.')}
+    ${titulo('Dónde hicimos trabajos de liner', 'Tocá una zona del mapa para ver los trabajos.')}
     <div class="mapa">
       <div class="mapa-dibujo">
-        <svg viewBox="${mapaGeo.viewBox}" role="group" aria-label="Mapa de Argentina. Provincias con trabajos de liner: ${lista(nombresProv)}">
-          ${mapaGeo.provincias.map((p) => `<path d="${p.d}" data-prov="${p.id}"${activos.has(p.id) ? ` class="hecha" tabindex="0" role="button" aria-pressed="false" aria-label="${p.nombre}: con trabajos de liner"` : ''}><title>${p.nombre}</title></path>`).join('')}
+        <svg viewBox="0 0 390 1008" role="group" aria-label="Mapa de Argentina y Uruguay. Zonas con trabajos de liner: ${lista(nombresZonas)}">
+          ${mapaGeo.zonas.map((p) => `<path d="${p.d}" data-prov="${p.id}"${activos.has(p.id) ? ` class="hecha" tabindex="0" role="button" aria-pressed="false" aria-label="${p.nombre}: con trabajos de liner"` : ''}><title>${p.nombre}</title></path>`).join('')}
         </svg>
         <p class="leyenda"><i class="l1"></i>Con trabajos de liner <i class="l2"></i>Otras provincias</p>
       </div>
       <div class="mapa-lateral">
-        <div class="chips" role="group" aria-label="Provincias con trabajos">${mapa.map((m) => `<button type="button" class="chip" data-prov="${m.id}" aria-pressed="false">${info[m.id].nombre}</button>`).join('')}</div>
+        <div class="chips" role="group" aria-label="Zonas con trabajos">${mapa.map((m) => `<button type="button" class="chip" data-prov="${m.id}" aria-pressed="false">${info[m.id].nombre}</button>`).join('')}</div>
         <div class="mapa-panel" aria-live="polite">
-          <h3>Trabajos de liner en ${mapa.length} provincias</h3>
-          <p>Hicimos liners en ${lista(nombresProv)}. Elegí una provincia para ver el detalle.</p>
+          <h3>Trabajos de liner en Argentina y Uruguay</h3>
+          <p>Hicimos liners en ${lista(nombresZonas)}. Elegí una zona para ver el detalle.</p>
         </div>
       </div>
     </div>
@@ -196,7 +196,7 @@ ${body}
 
   // ---------- Inicio ----------
   const faqInicio = [
-    ['¿Reparan piletas con liner?', `Sí, es una de nuestras especialidades. Hicimos trabajos de liner en ${lista(nombresProv)}. Contanos tu caso y te asesoramos.`],
+    ['¿Reparan piletas con liner?', `Sí, es una de nuestras especialidades. Hicimos trabajos de liner en ${lista(nombresZonas)}. Contanos tu caso y te asesoramos.`],
     ['¿Reparan robots Dolphin?', 'Sí. Hacemos reparación de robots para piscinas, incluidos los robots Dolphin. Escribinos con el modelo y la falla que notás.'],
     ['¿Hacen envíos a todo el país?', 'Sí. Enviamos productos para piletas a domicilio y a todo el país. El costo y el plazo se coordinan según tu localidad.'],
     ['¿Dónde está el local y cuál es el horario?', `Estamos en ${direccion}. Atendemos de lunes a viernes de 9 a 13 y de 17 a 20:30, y los sábados de 9 a 13.`],
